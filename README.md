@@ -12,7 +12,7 @@ descriptions below them.
 
 - **Docker with Docker Compose**, running before you start the installation.
 - **Symfony CLI**, available as `symfony` in your terminal.
-- **PHP 8.4.1 or later**, compatible with the locked Symfony 8.1 dependencies,
+- **PHP 8.4.1 or later**, compatible with the locked Symfony 8.2 dependencies,
   with the PostgreSQL PDO driver (`pdo_pgsql`), `ctype`, `iconv` and the
   extensions required by Composer dependencies.
 - **Composer 2**, available locally.
