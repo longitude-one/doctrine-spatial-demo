@@ -18,9 +18,8 @@ use App\Entity\City;
 use App\Entity\Hero;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
-use LongitudeOne\Spatial\PHP\Types\Geometry\LineString;
-use LongitudeOne\Spatial\PHP\Types\Geometry\Point;
-use LongitudeOne\Spatial\PHP\Types\Geometry\Polygon;
+use LongitudeOne\SpatialTypes\Factory\Dimension2\Geometry\PointFactory;
+use LongitudeOne\SpatialTypes\Factory\Dimension2\Geometry\PolygonFactory;
 
 class AppFixtures extends Fixture
 {
@@ -29,8 +28,8 @@ class AppFixtures extends Fixture
         // 1. Create cities (polygons).
 
         // Gotham City (an island with three bridges extending from its boundary).
-        $gothamArea = new Polygon([
-            new LineString([
+        $gothamArea = PolygonFactory::create([
+            [
                 [20000, 50000], [20000, 70000], [23000, 70000],
                 [23000, 75000], [24000, 75000], [24000, 70000], // North Bridge
                 [35000, 70000], [40000, 60000],
@@ -38,18 +37,18 @@ class AppFixtures extends Fixture
                 [40000, 50000], [30000, 45000],
                 [25000, 45000], [25000, 40000], [24000, 40000], // South Bridge
                 [24000, 45000], [20000, 50000],
-            ]),
+            ],
         ]);
 
         $gotham = new City('Gotham City', $gothamArea);
         $manager->persist($gotham);
 
         // Metropolis (southeast of Gotham City).
-        $metropolisArea = new Polygon([
-            new LineString([
+        $metropolisArea = PolygonFactory::create([
+            [
                 [60000, 10000], [60000, 30000], [85000, 30000],
                 [90000, 20000], [85000, 10000], [60000, 10000],
-            ]),
+            ],
         ]);
 
         $metropolis = new City('Metropolis', $metropolisArea);
@@ -110,7 +109,7 @@ class AppFixtures extends Fixture
         foreach ($heroesData as $data) {
             $hero = new Hero(
                 $data['name'],
-                new Point($data['position'][0], $data['position'][1]),
+                PointFactory::create($data['position'][0], $data['position'][1]),
                 $data['description'],
             );
             $manager->persist($hero);

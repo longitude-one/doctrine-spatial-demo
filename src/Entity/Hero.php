@@ -16,7 +16,7 @@ namespace App\Entity;
 
 use App\Repository\HeroRepository;
 use Doctrine\ORM\Mapping as ORM;
-use LongitudeOne\Spatial\PHP\Types\SpatialInterface;
+use LongitudeOne\SpatialTypes\Interfaces\SpatialInterface;
 
 #[ORM\Entity(repositoryClass: HeroRepository::class)]
 class Hero
