@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace App\Tests\Unit\Entity;
 
 use App\Entity\Hero;
-use LongitudeOne\Spatial\PHP\Types\Geometry\Point;
+use LongitudeOne\SpatialTypes\Factory\Dimension2\Geometry\PointFactory;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
@@ -24,7 +24,7 @@ final class HeroTest extends TestCase
 {
     public function testConstructorInitializesAnUnpersistedHero(): void
     {
-        $position = new Point(2.35, 48.86);
+        $position = PointFactory::create(2.35, 48.86);
         $hero = new Hero('Batman', $position);
 
         self::assertNull($hero->getId());
@@ -35,14 +35,14 @@ final class HeroTest extends TestCase
 
     public function testConstructorInitializesDescription(): void
     {
-        $hero = new Hero('Batman', new Point(2.35, 48.86), 'The protector of Gotham.');
+        $hero = new Hero('Batman', PointFactory::create(2.35, 48.86), 'The protector of Gotham.');
 
         self::assertSame('The protector of Gotham.', $hero->getDescription());
     }
 
     public function testDescriptionCanBeChangedFluently(): void
     {
-        $position = new Point(2.35, 48.86);
+        $position = PointFactory::create(2.35, 48.86);
         $hero = new Hero('Batman', $position, 'The protector of Gotham.');
 
         self::assertSame($hero, $hero->setDescription('The Dark Knight.'));
@@ -53,7 +53,7 @@ final class HeroTest extends TestCase
 
     public function testDescriptionCanBeClearedFluently(): void
     {
-        $hero = new Hero('Batman', new Point(2.35, 48.86), 'The protector of Gotham.');
+        $hero = new Hero('Batman', PointFactory::create(2.35, 48.86), 'The protector of Gotham.');
 
         self::assertSame($hero, $hero->setDescription(null));
         self::assertNull($hero->getDescription());
@@ -61,7 +61,7 @@ final class HeroTest extends TestCase
 
     public function testNameCanBeChangedFluently(): void
     {
-        $position = new Point(2.35, 48.86);
+        $position = PointFactory::create(2.35, 48.86);
         $hero = new Hero('Batman', $position);
 
         self::assertSame($hero, $hero->setName('Superman'));
@@ -71,8 +71,8 @@ final class HeroTest extends TestCase
 
     public function testPositionCanBeReplacedFluently(): void
     {
-        $hero = new Hero('Batman', new Point(2.35, 48.86));
-        $position = new Point(-0.12, 51.51);
+        $hero = new Hero('Batman', PointFactory::create(2.35, 48.86));
+        $position = PointFactory::create(-0.12, 51.51);
 
         self::assertSame($hero, $hero->setPosition($position));
         self::assertSame($position, $hero->getPosition());

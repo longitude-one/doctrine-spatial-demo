@@ -16,8 +16,8 @@ namespace App\Service;
 
 use App\Entity\City;
 use App\Entity\Hero;
-use LongitudeOne\Spatial\PHP\Types\PointInterface;
-use LongitudeOne\Spatial\PHP\Types\PolygonInterface;
+use LongitudeOne\SpatialTypes\Interfaces\PointInterface;
+use LongitudeOne\SpatialTypes\Interfaces\PolygonInterface;
 use Symfony\UX\Map\Bridge\Leaflet\LeafletOptions;
 use Symfony\UX\Map\Exception\InvalidArgumentException;
 use Symfony\UX\Map\InfoWindow;

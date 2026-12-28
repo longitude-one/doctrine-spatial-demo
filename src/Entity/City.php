@@ -16,7 +16,7 @@ namespace App\Entity;
 
 use App\Repository\CityRepository;
 use Doctrine\ORM\Mapping as ORM;
-use LongitudeOne\Spatial\PHP\Types\SpatialInterface;
+use LongitudeOne\SpatialTypes\Interfaces\SpatialInterface;
 
 #[ORM\Entity(repositoryClass: CityRepository::class)]
 class City
